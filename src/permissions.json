@@ -1,0 +1,87 @@
+{
+  "bash": {
+    "whitelist": [
+      "^git status$",
+      "^git diff(\\b|$)",
+      "^ls(\\s|$)"
+    ],
+    "blacklist": [
+      {
+        "pattern": "\\brm\\s+(-[^\\s]*r|--recursive)",
+        "reason": "recursive delete"
+      },
+      {
+        "pattern": "\\b(chmod|chown)\\b.*777",
+        "reason": "chmod/chown 777"
+      },
+      {
+        "pattern": "\\bcurl\\b[^|]*\\|\\s*(ba)?sh\\b",
+        "reason": "curl | sh"
+      },
+      {
+        "pattern": "\\bgit\\s+push\\b.*--force",
+        "reason": "force push"
+      },
+      {
+        "pattern": "\\bgit\\s+reset\\s+--hard\\b",
+        "reason": "git reset --hard"
+      },
+      {
+        "pattern": "(^|\\s)>\\s*\\.env(?!\\.example)\\b",
+        "reason": "redirect to .env"
+      },
+      {
+        "pattern": "(^|\\s)>\\s*[^\\s]+\\.(pem|key)\\b",
+        "reason": "redirect to key file"
+      },
+      {
+        "pattern": "\\btee\\s+[^|]*\\.env(?!\\.example)\\b",
+        "reason": "tee to .env"
+      }
+    ]
+  },
+  "read": {
+    "blacklist": [
+      {
+        "pattern": "\\.env(?!\\.example)$",
+        "reason": ".env file"
+      },
+      {
+        "pattern": "\\.(pem|key)$",
+        "reason": "private key file"
+      },
+      {
+        "pattern": "/\\.ssh/",
+        "reason": ".ssh directory"
+      }
+    ]
+  },
+  "write": {
+    "blacklist": [
+      {
+        "pattern": "\\.env(?!\\.example)$",
+        "reason": ".env file"
+      },
+      {
+        "pattern": "\\.(pem|key)$",
+        "reason": "private key file"
+      },
+      {
+        "pattern": "/\\.ssh/",
+        "reason": ".ssh directory"
+      }
+    ]
+  },
+  "edit": {
+    "blacklist": [
+      {
+        "pattern": "\\.env(?!\\.example)$",
+        "reason": ".env file"
+      },
+      {
+        "pattern": "package-lock\\.json$",
+        "reason": "lockfile"
+      }
+    ]
+  }
+}
